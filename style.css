@@ -1,0 +1,299 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* LOADER */
+.loader {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.loader button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero h1 {
+    font-size: 4rem;
+    font-family: 'Playfair Display', serif;
+    margin-top: 100px;
+}
+
+section {
+    padding: 80px 20px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* BALLOONS */
+.balloons {
+    position: fixed;
+    bottom: -150px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+}
+
+.balloon {
+    width: 60px;
+    height: 80px;
+    background: pink;
+    border-radius: 50% 50% 45% 45%;
+    animation: rise 15s infinite ease-in;
+    opacity: 0.7;
+}
+
+.balloon:nth-child(2) {
+    background: #ff4b5c;
+    animation-duration: 18s;
+}
+
+.balloon:nth-child(3) {
+    background: white;
+    animation-duration: 20s;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-120vh);
+    }
+}
+/* PETALS */
+.petals::before {
+    content: "🌸 🌹 🌺 🌷 🌼 🌸 🌹 🌺";
+    position: fixed;
+    width: 100%;
+    font-size: 24px;
+    animation: petalsFall 25s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes petalsFall {
+    from {
+        transform: translateY(-100vh);
+    }
+    to {
+        transform: translateY(100vh);
+    }
+}
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.2), transparent 70%);
+    pointer-events: none;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 20px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+/* SCRIPTURE */
+.verse {
+    margin: 20px;
+    font-style: italic;
+}
+
+/* PHOTOS */
+.photos img {
+    width: 250px;
+    border-radius: 20px;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+.photos img:hover {
+    transform: scale(1.05);
+}
+
+/* BUTTONS */
+.buttons button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4b5c;
+    color: white;
+}
+
+#noBtn {
+    background: gray;
+    color: white;
+}
+
+/* HEART ANIMATION */
+.hearts::before {
+    content: "💖 💕 💘 💓 💞";
+    position: fixed;
+    width: 100%;
+    animation: float 20s linear infinite;
+    font-size: 30px;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-100vh); }
+}
+/* CELEBRATION SCREEN */
+.celebration {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: zoomIn 1s ease-in-out;
+    text-align: center;
+}
+
+.celebrateText {
+    font-size: 4rem;
+    font-family: 'Playfair Display', serif;
+    animation: pulse 1s infinite alternate;
+}
+
+.subText {
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+.heartsBurst {
+    font-size: 2rem;
+    margin-top: 30px;
+    animation: floatUp 2s infinite ease-in-out;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: white;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+/* KITTY */
+.kitty .cat {
+    font-size: 80px;
+    animation: wave 1.5s infinite alternate;
+}
+
+@keyframes wave {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+/* FLOWER TREE */
+.tree {
+    font-size: 50px;
+    animation: grow 3s forwards;
+}
+
+@keyframes grow {
+    0% { transform: scale(0.5); }
+    50% { transform: scale(1.2); }
+    100% { 
+        transform: scale(1);
+        content: "🌳🌸";
+    }
+}
+body {
+    background-size: 200% 200%;
+    animation: bgMove 15s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@media (max-width: 768px) {
+
+.hero h1 {
+    font-size: 2.5rem;
+}
+
+.photos img {
+    width: 90%;
+}
+
+.card {
+    width: 90%;
+}
+
+.celebrateText {
+    font-size: 2.5rem;
+}
+
+}
