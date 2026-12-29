@@ -1,58 +1,127 @@
+
+/* =================================
+   WELCOME SCREEN AND MUSIC
+================================= */
+
 function startExperience() {
-    document.getElementById("loader").style.display = "none";
-}
+    const loader = document.getElementById("loader");
+    const musicPlayer = document.getElementById("musicPlayer");
 
-/* YES BUTTON CELEBRATION */
-document.getElementById("yesBtn").addEventListener("click", function() {
+    if (loader) {
+        loader.classList.add("hide");
 
-    document.body.innerHTML = `
-        <div class="celebration">
-            <h1 class="celebrateText">SHE SAID YESSSS 😭💖💍</h1>
-            <p class="subText">Happy Valentine’s Day Julia 🌹<br>
-            You just made me the happiest man alive 😌💘</p>
-            <div class="heartsBurst">💖 💕 💘 💓 💞 💗 💝</div>
-        </div>
-    `;
+        setTimeout(() => {
+            loader.style.display = "none";
+        }, 800);
+    }
 
-    launchConfetti();
-});
-
-/* NO BUTTON DODGE */
-document.getElementById("noBtn").addEventListener("click", function() {
-    this.style.position = "absolute";
-    this.style.left = Math.random() * 70 + "%";
-    this.style.top = Math.random() * 70 + "%";
-});
-
-/* CONFETTI FUNCTION */
-function launchConfetti() {
-    for (let i = 0; i < 80; i++) {
-        let confetti = document.createElement("div");
-        confetti.classList.add("confetti");
-        confetti.style.left = Math.random() * 100 + "vw";
-        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
-        document.body.appendChild(confetti);
+    // Start background music after the visitor taps Enter
+    if (musicPlayer) {
+        musicPlayer.innerHTML = `
+            <iframe
+                width="0"
+                height="0"
+                src="https://www.youtube.com/embed/N4rJkdlF0XE?autoplay=1&loop=1&playlist=N4rJkdlF0XE"
+                title="Background music"
+                allow="autoplay; encrypted-media"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        `;
     }
 }
-/* SCROLL ANIMATION */
-const sections = document.querySelectorAll("section");
 
-function revealSections() {
-    const triggerBottom = window.innerHeight * 0.85;
+/* =================================
+   YES BUTTON CELEBRATION
+================================= */
 
-    sections.forEach(section => {
-        const sectionTop = section.getBoundingClientRect().top;
+const yesBtn = document.getElementById("yesBtn");
 
-        if (sectionTop < triggerBottom) {
-            section.classList.add("show");
-        }
+if (yesBtn) {
+    yesBtn.addEventListener("click", function () {
+
+        document.body.innerHTML = `
+            <div class="celebration">
+
+                <div class="heartsBurst">
+                    💖 💕 💘 💓 💞
+                </div>
+
+                <h1 class="celebrateText">
+                    SHE SAID YESSSS 😭💖💍
+                </h1>
+
+                <p class="subText">
+                    Happy Valentine's Day Julia 🌹
+                    <br>
+                    You just made me the happiest man alive 😌💘
+                </p>
+
+                <div class="heartsBurst">
+                    💖 💕 💘 💓 💞 💗 💝
+                </div>
+
+            </div>
+        `;
+
+        launchConfetti();
     });
 }
 
-window.addEventListener("scroll", revealSections);
+/* =================================
+   NO BUTTON MOVEMENT
+================================= */
 
-// Reveal visible sections immediately when the page loads
-window.addEventListener("load", revealSections);
+const noBtn = document.getElementById("noBtn");
 
-// Check again when the page opens
-revealSections();
+if (noBtn) {
+    noBtn.addEventListener("click", function () {
+
+        const container = document.querySelector(".buttons");
+
+        if (!container) return;
+
+        this.style.position = "absolute";
+
+        const maxLeft = Math.max(0, container.clientWidth - this.offsetWidth);
+        const maxTop = Math.max(0, container.clientHeight - this.offsetHeight);
+
+        this.style.left = Math.random() * maxLeft + "px";
+        this.style.top = Math.random() * maxTop + "px";
+
+    });
+}
+
+/* =================================
+   CONFETTI CELEBRATION
+================================= */
+
+function launchConfetti() {
+
+    const confettiSymbols = ["💖", "💕", "💗", "✨", "🌸"];
+
+    for (let i = 0; i < 80; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.textContent =
+            confettiSymbols[
+                Math.floor(Math.random() * confettiSymbols.length)
+            ];
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        confetti.style.fontSize =
+            (Math.random() * 15 + 12) + "px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 5500);
+    }
+}
