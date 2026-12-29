@@ -37,14 +37,22 @@ function launchConfetti() {
 /* SCROLL ANIMATION */
 const sections = document.querySelectorAll("section");
 
-window.addEventListener("scroll", () => {
+function revealSections() {
     const triggerBottom = window.innerHeight * 0.85;
 
     sections.forEach(section => {
         const sectionTop = section.getBoundingClientRect().top;
 
-        if(sectionTop < triggerBottom){
+        if (sectionTop < triggerBottom) {
             section.classList.add("show");
         }
     });
-});
+}
+
+window.addEventListener("scroll", revealSections);
+
+// Reveal visible sections immediately when the page loads
+window.addEventListener("load", revealSections);
+
+// Check again when the page opens
+revealSections();
